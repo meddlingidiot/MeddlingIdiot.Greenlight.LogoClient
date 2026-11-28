@@ -26,6 +26,7 @@ public sealed class LogoWindow : Window
     private readonly LogoCanvas _canvas;
     private readonly DispatcherTimer _frames;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private readonly HoverFade _fade = new();
 
     private TimeSpan _lastFrame;
     private TimeSpan _lastHousekeeping;
@@ -146,7 +147,7 @@ public sealed class LogoWindow : Window
     /// </remarks>
     public void ApplyConfig()
     {
-        _canvas.Opacity = _config.Opacity;
+        ApplyOpacity();
         Scene.ShowWhenOff = _config.ShowWhenOff;
         Scene.Breathes = _config.Breathes;
 
@@ -157,6 +158,20 @@ public sealed class LogoWindow : Window
     /// Put the window over the desktop and tell the scene how big it is. Re-run when the screen
     /// changes size or the taskbar moves.
     /// </summary>
+    /// <summary>"How solid" from the tray, times however far the hover fade has got.</summary>
+    private void ApplyOpacity() => _canvas.Opacity = _config.Opacity * _fade.Value;
+
+    /// <summary>Whether the mouse is on the logo as drawn, converted from the screen's pixels to the scene's.</summary>
+    private bool MouseOnLogo()
+    {
+        if (DesktopArea.Cursor() is not { } cursor) return false;
+
+        // The cursor is physical and absolute; the scene is logical and starts at the
+        // overlay's corner — the same split as Position against Width and Height.
+        var scaling = RenderScaling <= 0 ? 1 : RenderScaling;
+        return Scene.IsUnder(new ScenePoint((cursor.X - _area.X) / scaling, (cursor.Y - _area.Y) / scaling));
+    }
+
     public void LayOutDesktop()
     {
         var area = DesktopArea.Find(_config.Area);
@@ -338,6 +353,13 @@ public sealed class LogoWindow : Window
         }
 
         Scene.Advance(elapsed);
+
+        // Never while editing: a logo that faded out from under the mouse moving it would be
+        // a logo you could not see to put down. Checked every frame, as in Cars and Sabre —
+        // the overlay is redrawing sixty times a second anyway.
+        var fading = _config.FadeUnderMouse && !IsEditing;
+        if (_fade.Advance(fading, fading && MouseOnLogo(), elapsed)) ApplyOpacity();
+
         _canvas.InvalidateVisual();
     }
 }

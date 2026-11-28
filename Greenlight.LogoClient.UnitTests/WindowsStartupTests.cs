@@ -29,7 +29,7 @@ public class WindowsStartupTests
     [Fact]
     public void A_dev_build_or_portable_copy_is_registered_as_it_stands()
     {
-        var running = @"C:\src\logo\bin\Release\net10.0-windows\Greenlight.LogoClient.exe";
+        var running = @"C:\src\logo\bin\Release\net11.0-windows\Greenlight.LogoClient.exe";
         Assert.Equal(running, WindowsStartup.Launcher(running, _ => true));
     }
 

@@ -461,6 +461,12 @@ public sealed class LogoScene
     /// corner handle at small sizes, and a tick that resized the widget instead of keeping it
     /// would be the single most annoying bug this thing could have.
     /// </remarks>
+    /// <summary>
+    /// Whether the mouse is on the logo, for fading out of its way: the same box edit mode
+    /// lets you grab.
+    /// </summary>
+    public bool IsUnder(ScenePoint point) => Measure().Box.Contains(point);
+
     public LogoGrip HitTest(ScenePoint point)
     {
         var layout = Measure();

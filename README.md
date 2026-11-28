@@ -88,6 +88,9 @@ Everything else lives on the little mascot in the notification area:
   there's a path in the file for it to use. It can't read your mind. Yet.
 - **How big**, **How much glow**, **How solid**: sizes, how much light it throws onto the
   wallpaper, and opacity. `None` for glow gives you a very expensive sticker.
+- **Fades when the mouse is over it**: the logo all but disappears while the pointer is on it,
+  so you can get at whatever it is sitting on. Off to begin with, and never while you are
+  moving it; clicks go through either way.
 - **Where it may stand**: just the work area, or the whole screen including the taskbar, for
   the bold.
 - **Soften the glow**: the blur over the glow. On by default. Turning it off is the escape

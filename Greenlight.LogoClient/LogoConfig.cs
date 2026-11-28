@@ -75,6 +75,14 @@ public sealed class LogoConfig
     public double Opacity { get; set; } = 1.0;
 
     /// <summary>
+    /// Fade almost to nothing while the mouse is over the logo, to get at the window or icons behind it.
+    /// Off by default, as in SystemStrip and Cars: a logo that vanishes whenever the pointer
+    /// passes reads as a logo that keeps disappearing. Clicks go through either way, and it
+    /// never fades while it is being moved.
+    /// </summary>
+    public bool FadeUnderMouse { get; set; }
+
+    /// <summary>
     /// How far the glow reaches, as a multiple of the ordinary reach. Low is a rim; high is
     /// the logo lighting up the wallpaper around it. Zero turns the light off altogether and
     /// leaves a sticker.
@@ -221,6 +229,7 @@ public sealed class LogoConfig
         GlowWhenRed = other.GlowWhenRed;
         Area = other.Area;
         Opacity = other.Opacity;
+        FadeUnderMouse = other.FadeUnderMouse;
         Glow = other.Glow;
         Soften = other.Soften;
         ShowPlate = other.ShowPlate;
